@@ -9,9 +9,6 @@ body {
     font-family: Arial, sans-serif;
     background: #000000;
     color: #e1dcc9;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 30px;
 }
 
@@ -31,15 +28,22 @@ button {
     display: none;
 }
 
+
+/* =========================
+   PLAYER PAGE
+   ========================= */
+
 #playerPage {
+    min-height: calc(100vh - 60px);
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .player-card {
     width: 430px;
     max-width: 100%;
-    padding: 35px;
+    padding: 32px;
     background: #1f150c;
     border: 1px solid #412d15;
     border-radius: 24px;
@@ -50,7 +54,7 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .page-label {
@@ -63,25 +67,30 @@ button {
 .menu-button {
     font-size: 20px;
     letter-spacing: 3px;
-    color: #e1dcc9;
 }
+
+
+/* Album */
 
 .cover-container {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 #albumArt {
-    width: min(100%, 320px);
+    width: 100%;
+    max-width: 320px;
     aspect-ratio: 1 / 1;
-    height: auto;
     object-fit: cover;
     display: block;
     border-radius: 15px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
 }
+
+
+/* Song information */
 
 .song-details {
     margin-bottom: 25px;
@@ -91,13 +100,22 @@ button {
     font-size: 25px;
     font-weight: 600;
     margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 #artist {
     font-size: 14px;
     color: #e1dcc9;
     opacity: 0.6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
+
+
+/* Progress */
 
 .progress-section {
     margin-top: 10px;
@@ -117,6 +135,9 @@ button {
     cursor: pointer;
     accent-color: #e1dcc9;
 }
+
+
+/* Main controls */
 
 .main-controls {
     display: flex;
@@ -142,9 +163,11 @@ button {
     background: #412d15;
     color: #e1dcc9;
     font-size: 23px !important;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     transition: 0.2s;
 }
 
@@ -152,6 +175,9 @@ button {
     background: #523919;
     transform: scale(1.05);
 }
+
+
+/* Shuffle + Repeat */
 
 .extra-controls {
     display: flex;
@@ -173,8 +199,10 @@ button {
 
 .extra-controls button.active {
     opacity: 1;
-    color: #e1dcc9;
 }
+
+
+/* Volume */
 
 .volume-section {
     display: flex;
@@ -204,15 +232,21 @@ button {
     opacity: 1;
 }
 
+
+/* Playlist button */
+
 .playlist-button {
     width: 100%;
     margin-top: 30px;
     padding: 14px;
+
     background: #412d15;
     border-radius: 10px;
+
     color: #e1dcc9;
     font-size: 11px;
     letter-spacing: 2px;
+
     transition: 0.2s;
 }
 
@@ -220,30 +254,52 @@ button {
     background: #523919;
 }
 
+
+/* =========================
+   PLAYLIST PAGE
+   ========================= */
+
+#playlistPage {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
 .playlist-container {
-    width: 700px;
+    width: 800px;
     max-width: 100%;
-    margin: 0 auto;
+
     padding: 35px;
+
     background: #1f150c;
     border: 1px solid #412d15;
     border-radius: 24px;
+
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
-.playlist-top {
+
+/* Playlist heading */
+
+.playlist-header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
-    margin-bottom: 10px;
+    margin-bottom: 30px;
 }
 
 .back-button {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
     border-radius: 50%;
     background: #412d15;
+
     font-size: 22px;
+
     transition: 0.2s;
 }
 
@@ -251,18 +307,24 @@ button {
     background: #523919;
 }
 
-.playlist-top h1 {
-    margin-top: 5px;
-    font-size: 28px;
+.playlist-heading {
+    min-width: 0;
+}
+
+.playlist-heading h1 {
+    margin-top: 6px;
+    font-size: 30px;
 }
 
 .song-count {
-    margin-left: 60px;
-    margin-bottom: 25px;
+    margin-top: 8px;
     font-size: 12px;
     color: #e1dcc9;
     opacity: 0.5;
 }
+
+
+/* Song list */
 
 .song-list {
     display: flex;
@@ -273,10 +335,14 @@ button {
 .song {
     display: flex;
     align-items: center;
+
     gap: 15px;
     padding: 10px;
+
     border-radius: 12px;
+
     cursor: pointer;
+
     transition: 0.2s;
 }
 
@@ -291,8 +357,11 @@ button {
 .song img {
     width: 55px;
     height: 55px;
+
     object-fit: cover;
+
     border-radius: 8px;
+
     flex-shrink: 0;
 }
 
@@ -304,6 +373,7 @@ button {
 .song-info h4 {
     font-size: 14px;
     margin-bottom: 5px;
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -311,8 +381,10 @@ button {
 
 .song-info p {
     font-size: 12px;
+
     color: #e1dcc9;
     opacity: 0.5;
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -321,12 +393,24 @@ button {
 .song-play {
     font-size: 17px;
     opacity: 0.7;
+
+    flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 700px) {
+
     body {
-        padding: 15px;
-        align-items: flex-start;
+        padding: 20px;
+    }
+
+    #playerPage,
+    #playlistPage {
+        min-height: calc(100vh - 40px);
     }
 
     .player-card,
@@ -335,32 +419,194 @@ button {
         border-radius: 20px;
     }
 
+    #albumArt {
+        max-width: 280px;
+    }
+
+    .playlist-container {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
     #playerPage {
-        margin-top: 10px;
+        min-height: calc(100vh - 20px);
+        align-items: flex-start;
+        padding-top: 10px;
+    }
+
+    #playlistPage {
+        min-height: calc(100vh - 20px);
+    }
+
+    .player-card,
+    .playlist-container {
+        width: 100%;
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+
+
+    /* Player */
+
+    .player-top {
+        margin-bottom: 20px;
+    }
+
+    .page-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .menu-button {
+        font-size: 17px;
+    }
+
+    .cover-container {
+        margin-bottom: 20px;
     }
 
     #albumArt {
-        width: min(100%, 280px);
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .song-details {
+        margin-bottom: 20px;
     }
 
     #songTitle {
-        font-size: 22px;
+        font-size: 21px;
     }
+
+    #artist {
+        font-size: 13px;
+    }
+
+
+    /* Controls */
 
     .main-controls {
-        gap: 25px;
+        gap: 28px;
+        margin-top: 22px;
     }
 
-    .playlist-top h1 {
-        font-size: 24px;
+    .main-controls button {
+        font-size: 18px;
+    }
+
+    .play-button {
+        width: 56px;
+        height: 56px;
+        font-size: 21px !important;
+    }
+
+    .extra-controls {
+        gap: 25px;
+        margin-top: 22px;
+    }
+
+    .extra-controls button {
+        font-size: 9px;
+    }
+
+
+    /* Volume */
+
+    .volume-section {
+        gap: 7px;
+        margin-top: 22px;
+    }
+
+    #mute {
+        font-size: 8px;
+    }
+
+
+    /* Playlist */
+
+    .playlist-header {
+        gap: 14px;
+        margin-bottom: 25px;
+    }
+
+    .back-button {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .playlist-heading h1 {
+        font-size: 25px;
     }
 
     .song-count {
-        margin-left: 60px;
+        font-size: 11px;
+    }
+
+    .song {
+        gap: 12px;
+        padding: 9px 7px;
     }
 
     .song img {
         width: 50px;
         height: 50px;
+    }
+
+    .song-info h4 {
+        font-size: 13px;
+    }
+
+    .song-info p {
+        font-size: 11px;
+    }
+
+    .song-play {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================
+   VERY SMALL PHONES
+   ========================= */
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 6px;
+    }
+
+    .player-card,
+    .playlist-container {
+        padding: 18px 13px;
+    }
+
+    #albumArt {
+        max-width: 235px;
+    }
+
+    .main-controls {
+        gap: 22px;
+    }
+
+    .play-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .volume-section span {
+        font-size: 12px;
     }
 }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,62 +11,127 @@
 </head>
 
 <body>
+
+    <!-- PLAYER PAGE -->
+
     <main id="playerPage" class="page">
 
         <div class="player-card">
+
             <div class="player-top">
                 <span class="page-label">NOW PLAYING</span>
                 <button class="menu-button">•••</button>
             </div>
+
             <div class="cover-container">
                 <img id="albumArt" src="./images/7 rings.jpeg" alt="Album Cover">
             </div>
+
             <div class="song-details">
                 <h1 id="songTitle">7 rings</h1>
                 <p id="artist">Ariana Grande</p>
             </div>
+
             <div class="progress-section">
+
                 <div class="time">
                     <span id="currentTime">0:00</span>
                     <span id="duration">0:00</span>
                 </div>
-                <input type="range" id="progress" min="0" max="100" value="0">
+
+                <input
+                    type="range"
+                    id="progress"
+                    min="0"
+                    max="100"
+                    value="0"
+                >
+
             </div>
+
             <div class="main-controls">
+
                 <button id="previous">⏮</button>
+
                 <button id="play" class="play-button">▶</button>
+
                 <button id="next">⏭</button>
+
             </div>
+
             <div class="extra-controls">
+
                 <button id="shuffle">SHUFFLE</button>
+
                 <button id="repeat">REPEAT</button>
+
             </div>
+
             <div class="volume-section">
+
                 <span>−</span>
-                <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+
+                <input
+                    type="range"
+                    id="volume"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="1"
+                >
+
                 <span>+</span>
+
                 <button id="mute">MUTE</button>
+
             </div>
-            <button id="playlistButton" class="playlist-button">VIEW PLAYLIST</button>
+
+            <button id="playlistButton" class="playlist-button">
+                VIEW PLAYLIST
+            </button>
+
         </div>
+
     </main>
+
+
+    <!-- PLAYLIST PAGE -->
+
     <main id="playlistPage" class="page hidden">
 
         <div class="playlist-container">
-            <div class="playlist-top">
-                <button id="backButton" class="back-button">←</button>
-                <div></div>
+
+            <div class="playlist-header">
+
+                <button id="backButton" class="back-button">
+                    ←
+                </button>
+
+                <div class="playlist-heading">
+
                     <p class="page-label">YOUR MUSIC</p>
+
                     <h1>My Playlist</h1>
+
+                    <p id="songCount" class="song-count">
+                        19 songs
+                    </p>
+
                 </div>
+
             </div>
-            <p id="songCount" class="song-count">
-                19 songs
-            </p>
+
             <div id="songList" class="song-list"></div>
+
         </div>
+
     </main>
+
+
     <audio id="audio"></audio>
+
     <script src="index.js"></script>
+
 </body>
+
 </html>
