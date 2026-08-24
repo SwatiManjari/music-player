@@ -110,12 +110,14 @@ const songs = [
         file: "songs/Training Season.mp3",
         image: "images/training season.jpeg"
     },
+
     {
         title: "Timeless",
         artist: "The Weeknd",
-        file: "song/Timeless.mp3",
+        file: "songs/Timeless.mp3",
         image: "images/timeless.jpeg"
     },
+
     {
         title: "We Can't Be Friends",
         artist: "Ariana Grande",
@@ -128,14 +130,16 @@ const songs = [
         artist: "Lana Del Rey",
         file: "songs/White Mustang.mp3",
         image: "images/white mustang.jpeg"
-    },
+    }
 ];
+
 
 let currentSong = 0;
 
 let shuffleOn = false;
 
 let repeatOn = false;
+
 
 const audio = document.getElementById("audio");
 
@@ -178,7 +182,10 @@ const shuffleButton = document.getElementById("shuffle");
 const repeatButton = document.getElementById("repeat");
 
 
+
+
 function loadSong() {
+
     const song = songs[currentSong];
 
     songTitle.textContent = song.title;
@@ -199,7 +206,10 @@ function loadSong() {
 }
 
 
+
+
 function playSong() {
+
     audio.play();
 
     playButton.textContent = "⏸";
@@ -207,6 +217,7 @@ function playSong() {
 
 
 function pauseSong() {
+
     audio.pause();
 
     playButton.textContent = "▶";
@@ -214,25 +225,40 @@ function pauseSong() {
 
 
 playButton.addEventListener("click", function () {
+
     if (audio.paused) {
+
         playSong();
+
     } else {
+
         pauseSong();
+
     }
+
 });
 
 
+
 function nextSong() {
+
     if (shuffleOn) {
-        let randomSong = Math.floor(Math.random() * songs.length);
+
+        let randomSong =
+            Math.floor(Math.random() * songs.length);
 
         currentSong = randomSong;
+
     } else {
+
         currentSong++;
 
         if (currentSong >= songs.length) {
+
             currentSong = 0;
+
         }
+
     }
 
     loadSong();
@@ -242,36 +268,54 @@ function nextSong() {
 
 
 nextButton.addEventListener("click", function () {
+
     nextSong();
+
 });
 
 
+
+
 previousButton.addEventListener("click", function () {
+
     currentSong--;
 
     if (currentSong < 0) {
+
         currentSong = songs.length - 1;
+
     }
 
     loadSong();
 
     playSong();
+
 });
+
 
 
 audio.addEventListener("ended", function () {
+
     if (repeatOn) {
+
         audio.currentTime = 0;
 
         playSong();
+
     } else {
+
         nextSong();
+
     }
+
 });
 
 
+
 audio.addEventListener("timeupdate", function () {
+
     if (audio.duration) {
+
         const percentage =
             (audio.currentTime / audio.duration) * 100;
 
@@ -282,100 +326,152 @@ audio.addEventListener("timeupdate", function () {
 
         duration.textContent =
             formatTime(audio.duration);
+
     }
+
 });
 
 
 progress.addEventListener("input", function () {
+
     const time =
         (progress.value / 100) * audio.duration;
 
     audio.currentTime = time;
+
 });
 
 
 function formatTime(time) {
+
     let minutes = Math.floor(time / 60);
 
     let seconds = Math.floor(time % 60);
 
     if (seconds < 10) {
+
         seconds = "0" + seconds;
+
     }
 
     return minutes + ":" + seconds;
+
 }
 
 
+
+
 volume.addEventListener("input", function () {
+
     audio.volume = volume.value;
+
 });
+
+
 
 
 muteButton.addEventListener("click", function () {
+
     audio.muted = !audio.muted;
 
     if (audio.muted) {
+
         muteButton.textContent = "UNMUTE";
+
     } else {
+
         muteButton.textContent = "MUTE";
+
     }
+
 });
+
 
 
 shuffleButton.addEventListener("click", function () {
+
     shuffleOn = !shuffleOn;
 
     shuffleButton.classList.toggle("active");
+
 });
+
 
 
 repeatButton.addEventListener("click", function () {
+
     repeatOn = !repeatOn;
 
     repeatButton.classList.toggle("active");
+
 });
+
 
 
 playlistButton.addEventListener("click", function () {
+
     playerPage.classList.add("hidden");
 
     playlistPage.classList.remove("hidden");
+
 });
+
 
 
 backButton.addEventListener("click", function () {
+
     playlistPage.classList.add("hidden");
 
     playerPage.classList.remove("hidden");
+
 });
 
 
+
+
 function showSongs() {
+
     songList.innerHTML = "";
 
     songs.forEach(function (song, index) {
+
         const songElement =
             document.createElement("div");
 
         songElement.classList.add("song");
 
+
         if (index === currentSong) {
+
             songElement.classList.add("active");
+
         }
 
+
         songElement.innerHTML = `
-            <img src="${song.image}" alt="Album Cover">
+
+            <img
+                src="${song.image}"
+                alt="Album Cover"
+            >
 
             <div class="song-info">
+
                 <h4>${song.title}</h4>
+
                 <p>${song.artist}</p>
+
             </div>
 
-            <span class="song-play">▶</span>
+            <span class="song-play">
+                ▶
+            </span>
+
         `;
 
+
         songElement.addEventListener("click", function () {
+
             currentSong = index;
 
             loadSong();
@@ -385,13 +481,18 @@ function showSongs() {
             playlistPage.classList.add("hidden");
 
             playerPage.classList.remove("hidden");
+
         });
 
+
         songList.appendChild(songElement);
+
     });
+
 }
 
 
-songCount.textContent = songs.length + " songs";
+songCount.textContent =
+    songs.length + " songs";
 
 loadSong();
