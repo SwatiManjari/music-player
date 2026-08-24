@@ -20,9 +20,6 @@ A simple and responsive music player website built using HTML, CSS, and JavaScri
 - CSS
 - JavaScript
 
-## Preview
-
-![Music Player](images/7%20rings.jpeg)
 
 ## Project Structure
 
