@@ -50,7 +50,6 @@ While building this project, I practiced:
 
 - JavaScript DOM manipulation
 - Event listeners
-- Audio API
 - Arrays and objects
 - Functions
 - Dynamic HTML generation
